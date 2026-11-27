@@ -6,6 +6,7 @@ import Header from './components/Header';
 import NavMenu from './components/NavMenu';
 import Home from './pages/Home';
 import ArtiqProject from './pages/ArtiqProject';
+import DistritoProject from './pages/DistritoProject';
 
 // Keeps anchor-based navigation (#hero, #work, etc.) working across route changes:
 // scrolls to the hash target after the route has rendered, and to the top
@@ -54,6 +55,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/proyectos/artiq" element={<ArtiqProject />} />
+          <Route path="/proyectos/distrito" element={<DistritoProject />} />
         </Routes>
       </main>
     </BrowserRouter>

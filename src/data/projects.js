@@ -3,6 +3,7 @@ import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
 import dermaskincareSite from '../assets/dermaskincare-site.jpg';
 import lasertechLumenisSite from '../assets/lasertech-lumenis-site.jpg';
 import lasertechMainSite from '../assets/lasertech-main-site.jpg';
+import distritoCarimali1 from '../assets/distrito-carimali-1.jpg';
 
 export const projects = [
   {
@@ -98,5 +99,16 @@ export const projects = [
     link: 'https://lasertech.com.co',
     description: 'Sitio web principal de LaserTech, catálogo de equipos médicos láser (Lumenis, endoscopios) y formulario de contacto para cotizaciones.',
     tags: ['WordPress', 'Elementor', 'Catálogo', 'Equipos Médicos']
+  },
+  {
+    id: '10',
+    title: 'DISTRITO · PAUTA DIGITAL',
+    category: 'Diseño Gráfico & Pauta Digital',
+    year: '2026',
+    src: distritoCarimali1,
+    color: '#1D1510',
+    slug: 'distrito',
+    description: 'Piezas gráficas para campañas de pauta digital (Instagram y Facebook Ads) de Distrito, distribuidor de equipos para cocina y cafetería: máquinas de café La Carimali y batidoras Bravetto.',
+    tags: ['Diseño Gráfico', 'Pauta Digital', 'Redes Sociales', 'Key Visual']
   }
 ];
