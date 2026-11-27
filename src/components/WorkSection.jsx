@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import ProjectModal from './ProjectModal';
 import Magnetic from './Magnetic';
@@ -28,9 +29,13 @@ export default function WorkSection() {
 
         {/* Interactive Work List */}
         <div className="relative border-t border-darkBorder">
-          {projects.map((project, index) => (
-            <div
+          {projects.map((project, index) => {
+            const RowTag = project.slug ? Link : 'div';
+            const rowProps = project.slug ? { to: `/proyectos/${project.slug}` } : {};
+            return (
+            <RowTag
               key={project.id}
+              {...rowProps}
               onMouseEnter={() => setModal({ active: true, index })}
               onMouseLeave={() => setModal({ active: false, index })}
               className="group relative flex flex-col md:flex-row justify-between items-start md:items-center py-10 px-4 sm:px-8 border-b border-darkBorder cursor-pointer transition-colors duration-300 hover:bg-darkCard/50"
@@ -82,8 +87,9 @@ export default function WorkSection() {
                   <ArrowUpRight className="w-5 h-5 text-mint/60 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </div>
-            </div>
-          ))}
+            </RowTag>
+            );
+          })}
         </div>
 
         {/* Floating Mouse Modal */}

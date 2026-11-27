@@ -15,3 +15,16 @@
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
+
+# El sitio ahora tiene rutas reales (ej: /proyectos/artiq) manejadas por
+# React Router en el navegador. Si alguien entra directo a esa URL o
+# recarga la página, Apache debe servir siempre index.html (en vez de dar
+# un error 404) para que React tome el control y muestre la página correcta.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>

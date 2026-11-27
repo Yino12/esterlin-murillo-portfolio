@@ -59,6 +59,7 @@ export const projects = [
     year: '2026',
     src: artiqKeyVisual,
     color: '#002C36',
+    slug: 'artiq',
     description: 'Desarrollo del manual de marca y piezas de campaña para ARTIQ, incluyendo logotipo, paleta de color, tipografía y key visuals aplicados a redes sociales y sitio web.',
     tags: ['Branding', 'Manual de Marca', 'Key Visual', 'Diseño Publicitario']
   }

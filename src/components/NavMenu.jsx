@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Magnetic from './Magnetic';
 import { ExternalLink } from 'lucide-react';
 
 const navItems = [
-  { title: 'INICIO', href: '#hero' },
-  { title: 'PROYECTOS', href: '#work' },
-  { title: 'SOBRE MÍ', href: '#about' },
-  { title: 'SERVICIOS', href: '#services' },
-  { title: 'CONTACTO', href: '#contact' },
+  { title: 'INICIO', href: '/#hero' },
+  { title: 'PROYECTOS', href: '/#work' },
+  { title: 'SOBRE MÍ', href: '/#about' },
+  { title: 'SERVICIOS', href: '/#services' },
+  { title: 'CONTACTO', href: '/#contact' },
 ];
 
 const socialLinks = [
@@ -85,8 +86,8 @@ export default function NavMenu({ isOpen, setIsOpen }) {
                   exit={{ opacity: 0, x: -40 }}
                   transition={{ delay: 0.3 + i * 0.08, duration: 0.5 }}
                 >
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.href}
                     onClick={() => setIsOpen(false)}
                     className="group flex items-center gap-4 text-4xl sm:text-7xl font-display uppercase tracking-tight hover:text-brand transition-colors"
                   >
@@ -96,7 +97,7 @@ export default function NavMenu({ isOpen, setIsOpen }) {
                     <span className="group-hover:translate-x-3 transition-transform duration-300">
                       {item.title}
                     </span>
-                  </a>
+                  </Link>
                 </motion.div>
               ))}
             </nav>
