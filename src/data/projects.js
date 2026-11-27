@@ -1,4 +1,5 @@
 import esterlinAvatar from '../assets/esterlin-avatar.png';
+import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
 
 export const projects = [
   {
@@ -50,5 +51,15 @@ export const projects = [
     color: '#341515',
     description: 'Diseño de identidad corporativa, material publicitario, catálogos, flyers e impresión en vinil y lonas.',
     tags: ['Branding', 'Papelería', 'Photoshop', 'Illustrator']
+  },
+  {
+    id: '06',
+    title: 'ARTIQ · MANUAL DE MARCA',
+    category: 'Branding & Key Visuals',
+    year: '2026',
+    src: artiqKeyVisual,
+    color: '#002C36',
+    description: 'Desarrollo del manual de marca y piezas de campaña para ARTIQ, incluyendo logotipo, paleta de color, tipografía y key visuals aplicados a redes sociales y sitio web.',
+    tags: ['Branding', 'Manual de Marca', 'Key Visual', 'Diseño Publicitario']
   }
 ];
