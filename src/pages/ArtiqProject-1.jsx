@@ -1,0 +1,199 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowUpRight, ExternalLink, Snowflake } from 'lucide-react';
+import Magnetic from '../components/Magnetic';
+import Footer from '../components/Footer';
+
+import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
+import artiqLogoDark from '../assets/artiq-logo-dark.png';
+import artiqSiteBanner from '../assets/artiq-site-banner.jpg';
+import artiqPieces from '../assets/artiq-pieces.jpg';
+
+const mainColors = [
+  { hex: '#BFE6FF', label: 'Azul claro' },
+  { hex: '#0DA6D8', label: 'Azul principal' },
+  { hex: '#006074', label: 'Azul profundo' },
+  { hex: '#002C36', label: 'Azul oscuro' },
+  { hex: '#111E2F', label: 'Casi negro' },
+];
+
+const complementaryColors = [
+  { hex: '#E9C46B', label: 'Ámbar' },
+  { hex: '#D1E67F', label: 'Verde lima' },
+];
+
+export default function ArtiqProject() {
+  return (
+    <>
+      {/* Back to portfolio */}
+      <div className="bg-dark text-mint px-6 sm:px-16 pt-8">
+        <div className="max-w-7xl mx-auto">
+          <Link
+            to="/#work"
+            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-mint/60 hover:text-brand transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>Volver a Trabajos</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Hero */}
+      <section className="relative bg-dark text-mint px-6 sm:px-16 pt-8 pb-16">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 border-b border-darkBorder pb-8">
+            <div>
+              <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
+                Proyecto 06 · Branding &amp; Key Visuals
+              </span>
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display uppercase tracking-tight leading-[0.9]">
+                ARTIQ
+              </h1>
+            </div>
+            <p className="text-mint/50 text-sm max-w-sm font-normal">
+              Manual de marca y piezas de campaña para ARTIQ, marca especializada en equipos de refrigeración para negocios: granizadoras, máquinas de hielo y dispensadores de bebidas.
+            </p>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden border border-darkBorder shadow-2xl">
+            <img
+              src={artiqKeyVisual}
+              alt="Key visual Emprende con ARTIQ"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Overview */}
+      <section className="relative bg-dark text-mint px-6 sm:px-16 pb-24">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-darkBorder pt-16">
+          <div className="lg:col-span-4 space-y-4">
+            <h3 className="text-2xl font-display uppercase tracking-tight text-mint/60">
+              Sobre el proyecto
+            </h3>
+            <div className="flex flex-wrap gap-2 pt-2">
+              {['Branding', 'Manual de Marca', 'Key Visual', 'Diseño Publicitario'].map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs font-mono text-mint/60 bg-mint/5 px-2.5 py-1 rounded-md"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-6">
+            <p className="text-2xl sm:text-3xl font-display uppercase tracking-tight text-mint leading-snug">
+              Identidad visual consistente, aplicada a campañas reales de venta.
+            </p>
+            <p className="text-mint/50 text-base sm:text-lg leading-relaxed max-w-3xl font-normal">
+              El trabajo incluyó la definición del sistema de marca de ARTIQ (logotipo, paleta de color
+              y tipografía) y su aplicación a piezas publicitarias para redes sociales, ofertas y el
+              banner principal de su sitio web — manteniendo coherencia visual entre todas las piezas,
+              sin importar el canal.
+            </p>
+            <a
+              href="https://www.artiq.com.co"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-mono text-brand hover:text-mint transition-colors border border-brand/30 hover:border-brand px-4 py-2 rounded-full w-fit"
+            >
+              <span>www.artiq.com.co</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Logo + Colors */}
+      <section className="relative bg-dark text-mint px-6 sm:px-16 pb-24">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-darkBorder pt-16">
+          {/* Logo */}
+          <div className="space-y-4">
+            <h3 className="text-xs font-mono text-mint/50 uppercase tracking-wider">Logotipo</h3>
+            <div className="rounded-2xl overflow-hidden border border-darkBorder">
+              <img src={artiqLogoDark} alt="Logotipo ARTIQ" className="w-full h-auto" />
+            </div>
+          </div>
+
+          {/* Colors */}
+          <div className="space-y-4">
+            <h3 className="text-xs font-mono text-mint/50 uppercase tracking-wider">Paleta de Color</h3>
+            <div className="rounded-2xl overflow-hidden border border-darkBorder grid grid-cols-5">
+              {mainColors.map((c) => (
+                <div key={c.hex} className="aspect-square flex items-end p-2" style={{ backgroundColor: c.hex }}>
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/30 text-white">
+                    {c.hex}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {complementaryColors.map((c) => (
+                <div
+                  key={c.hex}
+                  className="rounded-xl p-4 flex items-center justify-between border border-darkBorder"
+                  style={{ backgroundColor: c.hex }}
+                >
+                  <span className="text-xs font-mono text-ink/70">{c.label}</span>
+                  <span className="text-xs font-mono font-bold text-ink">{c.hex}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center gap-6 pt-2 text-sm text-mint/60">
+              <span><span className="text-mint font-semibold">Inter</span> — tipografía principal</span>
+              <span><span className="text-mint font-semibold">Sansation</span> — tipografía alterna</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Applied pieces */}
+      <section className="relative bg-dark text-mint px-6 sm:px-16 pb-28">
+        <div className="max-w-7xl mx-auto space-y-8 border-t border-darkBorder pt-16">
+          <div className="flex items-center gap-3">
+            <Snowflake className="w-5 h-5 text-brand" />
+            <h3 className="text-3xl font-display uppercase tracking-tight">Piezas Aplicadas</h3>
+          </div>
+
+          <div className="space-y-6">
+            <div className="rounded-2xl overflow-hidden border border-darkBorder">
+              <img src={artiqSiteBanner} alt="Banner aplicado en artiq.com.co" className="w-full h-auto object-cover" />
+            </div>
+            <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
+              Banner principal aplicado en el sitio web artiq.com.co
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className="rounded-2xl overflow-hidden border border-darkBorder">
+              <img src={artiqPieces} alt="Piezas publicitarias de producto ARTIQ" className="w-full h-auto object-cover" />
+            </div>
+            <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
+              Piezas de oferta para redes sociales
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Next / CTA */}
+      <section className="relative bg-dark text-mint px-6 sm:px-16 pb-24">
+        <div className="max-w-7xl mx-auto flex justify-center border-t border-darkBorder pt-16">
+          <Magnetic>
+            <Link
+              to="/#work"
+              className="group relative inline-flex items-center gap-4 px-10 py-6 rounded-full border border-brand/30 bg-darkCard text-mint hover:bg-brand hover:text-ink hover:border-brand transition-all duration-300 font-display uppercase text-base shadow-2xl"
+            >
+              <span>Ver Más Proyectos</span>
+              <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            </Link>
+          </Magnetic>
+        </div>
+      </section>
+
+      <Footer />
+    </>
+  );
+}

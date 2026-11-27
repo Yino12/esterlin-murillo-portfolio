@@ -6,8 +6,8 @@ import Footer from '../components/Footer';
 
 import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
 import artiqLogoDark from '../assets/artiq-logo-dark.png';
-import artiqSiteBanner from '../assets/artiq-site-banner.jpg';
-import artiqPieces from '../assets/artiq-pieces.jpg';
+import artiqEmprendeGrid from '../assets/artiq-emprende-grid.jpg';
+import artiqTemporadaGrid from '../assets/artiq-temporada-grid.jpg';
 
 const mainColors = [
   { hex: '#BFE6FF', label: 'Azul claro' },
@@ -160,19 +160,19 @@ export default function ArtiqProject() {
 
           <div className="space-y-6">
             <div className="rounded-2xl overflow-hidden border border-darkBorder">
-              <img src={artiqSiteBanner} alt="Banner aplicado en artiq.com.co" className="w-full h-auto object-cover" />
+              <img src={artiqEmprendeGrid} alt="Piezas de campaña Emprende con ARTIQ" className="w-full h-auto object-cover" />
             </div>
             <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
-              Banner principal aplicado en el sitio web artiq.com.co
+              Campaña "Emprende con ARTIQ" — banners y piezas cuadradas
             </p>
           </div>
 
           <div className="space-y-6">
             <div className="rounded-2xl overflow-hidden border border-darkBorder">
-              <img src={artiqPieces} alt="Piezas publicitarias de producto ARTIQ" className="w-full h-auto object-cover" />
+              <img src={artiqTemporadaGrid} alt="Piezas de campaña Temporada de Ofertas ARTIQ" className="w-full h-auto object-cover" />
             </div>
             <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
-              Piezas de oferta para redes sociales
+              Campaña "Temporada de Ofertas" — sistema de piezas en color complementario
             </p>
           </div>
         </div>

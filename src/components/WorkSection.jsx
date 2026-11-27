@@ -16,7 +16,7 @@ export default function WorkSection() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-darkBorder pb-8 gap-4">
           <div>
             <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
-              Proyectos Seleccionados (06)
+              Proyectos Seleccionados (08)
             </span>
             <h2 className="text-4xl sm:text-6xl font-display uppercase tracking-tight">
               Trabajos Destacados
@@ -30,8 +30,15 @@ export default function WorkSection() {
         {/* Interactive Work List */}
         <div className="relative border-t border-darkBorder">
           {projects.map((project, index) => {
-            const RowTag = project.slug ? Link : 'div';
-            const rowProps = project.slug ? { to: `/proyectos/${project.slug}` } : {};
+            let RowTag = 'div';
+            let rowProps = {};
+            if (project.slug) {
+              RowTag = Link;
+              rowProps = { to: `/proyectos/${project.slug}` };
+            } else if (project.link) {
+              RowTag = 'a';
+              rowProps = { href: project.link, target: '_blank', rel: 'noreferrer' };
+            }
             return (
             <RowTag
               key={project.id}

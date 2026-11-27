@@ -1,0 +1,66 @@
+import esterlinAvatar from '../assets/esterlin-avatar.png';
+import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
+
+export const projects = [
+  {
+    id: '01',
+    title: 'IFLEXO SPORTS UI',
+    category: 'Diseño UI / UX Móvil',
+    year: '2025',
+    src: esterlinAvatar,
+    color: '#0E172A',
+    description: 'Diseño de interfaz de usuario (UI) para aplicación móvil interactiva de apuestas deportivas.',
+    tags: ['UI Design', 'Figma', 'Mobile App', 'Sports UI']
+  },
+  {
+    id: '02',
+    title: 'RESTO MENÚ DIGITAL',
+    category: 'Desarrollo Web & E-Commerce',
+    year: '2026',
+    src: esterlinAvatar,
+    color: '#1A1C23',
+    description: 'Desarrollo de tiendas online para restaurantes y comida rápida con integración de menús digitales interactivos.',
+    tags: ['Web Dev', 'Menús Digitales', 'WordPress', 'HTML/CSS/JS']
+  },
+  {
+    id: '03',
+    title: 'LASERTECH E-COMMERCE',
+    category: 'WooCommerce & Optimización SEO',
+    year: '2018 - 2022',
+    src: esterlinAvatar,
+    color: '#1F2421',
+    description: 'Desarrollo y gestión de tiendas online en WordPress con WooCommerce, pasarelas de pago y sincronización de inventario.',
+    tags: ['WooCommerce', 'SEO', 'Pasarelas de Pago', 'UX Speed']
+  },
+  {
+    id: '04',
+    title: 'SIGNAGE ACRÍLICO & MDF',
+    category: 'Gran Formato & Avisos',
+    year: '2026',
+    src: esterlinAvatar,
+    color: '#261B30',
+    description: 'Diseño y producción de impresiones a gran formato y avisos publicitarios en acrílico, MDF, flexografía y serigrafía.',
+    tags: ['Gran Formato', 'Acrílico & MDF', 'Flexografía', 'Serigrafía']
+  },
+  {
+    id: '05',
+    title: 'PUBLINET BRANDING',
+    category: 'Imagen Corporativa & Papelería',
+    year: '2016 - 2017',
+    src: esterlinAvatar,
+    color: '#341515',
+    description: 'Diseño de identidad corporativa, material publicitario, catálogos, flyers e impresión en vinil y lonas.',
+    tags: ['Branding', 'Papelería', 'Photoshop', 'Illustrator']
+  },
+  {
+    id: '06',
+    title: 'ARTIQ · MANUAL DE MARCA',
+    category: 'Branding & Key Visuals',
+    year: '2026',
+    src: artiqKeyVisual,
+    color: '#002C36',
+    slug: 'artiq',
+    description: 'Desarrollo del manual de marca y piezas de campaña para ARTIQ, incluyendo logotipo, paleta de color, tipografía y key visuals aplicados a redes sociales y sitio web.',
+    tags: ['Branding', 'Manual de Marca', 'Key Visual', 'Diseño Publicitario']
+  }
+];
