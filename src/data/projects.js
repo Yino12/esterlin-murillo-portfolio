@@ -2,6 +2,7 @@ import esterlinAvatar from '../assets/esterlin-avatar.png';
 import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
 import dermaskincareSite from '../assets/dermaskincare-site.jpg';
 import lasertechLumenisSite from '../assets/lasertech-lumenis-site.jpg';
+import lasertechMainSite from '../assets/lasertech-main-site.jpg';
 
 export const projects = [
   {
@@ -86,5 +87,16 @@ export const projects = [
     link: 'https://lumenislasersrepairandservice.lasertech.com.co',
     description: 'Sitio web en WordPress/Elementor para servicio técnico especializado de equipos láser Lumenis (diagnóstico, reparación, calibración y mantenimiento).',
     tags: ['WordPress', 'Elementor', 'Sitio Corporativo', 'Servicio Técnico']
+  },
+  {
+    id: '09',
+    title: 'LASERTECH MEDICAL',
+    category: 'Sitio Web & Catálogo de Equipos',
+    year: '2026',
+    src: lasertechMainSite,
+    color: '#0B1420',
+    link: 'https://lasertech.com.co',
+    description: 'Sitio web principal de LaserTech, catálogo de equipos médicos láser (Lumenis, endoscopios) y formulario de contacto para cotizaciones.',
+    tags: ['WordPress', 'Elementor', 'Catálogo', 'Equipos Médicos']
   }
 ];

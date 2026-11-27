@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import ProjectModal from './ProjectModal';
 import Magnetic from './Magnetic';
@@ -15,7 +16,7 @@ export default function WorkSection() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-darkBorder pb-8 gap-4">
           <div>
             <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
-              Proyectos Seleccionados (06)
+              Proyectos Seleccionados (10)
             </span>
             <h2 className="text-4xl sm:text-6xl font-display uppercase tracking-tight">
               Trabajos Destacados
@@ -28,9 +29,20 @@ export default function WorkSection() {
 
         {/* Interactive Work List */}
         <div className="relative border-t border-darkBorder">
-          {projects.map((project, index) => (
-            <div
+          {projects.map((project, index) => {
+            let RowTag = 'div';
+            let rowProps = {};
+            if (project.slug) {
+              RowTag = Link;
+              rowProps = { to: `/proyectos/${project.slug}` };
+            } else if (project.link) {
+              RowTag = 'a';
+              rowProps = { href: project.link, target: '_blank', rel: 'noreferrer' };
+            }
+            return (
+            <RowTag
               key={project.id}
+              {...rowProps}
               onMouseEnter={() => setModal({ active: true, index })}
               onMouseLeave={() => setModal({ active: false, index })}
               className="group relative flex flex-col md:flex-row justify-between items-start md:items-center py-10 px-4 sm:px-8 border-b border-darkBorder cursor-pointer transition-colors duration-300 hover:bg-darkCard/50"
@@ -82,8 +94,9 @@ export default function WorkSection() {
                   <ArrowUpRight className="w-5 h-5 text-mint/60 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </div>
-            </div>
-          ))}
+            </RowTag>
+            );
+          })}
         </div>
 
         {/* Floating Mouse Modal */}
