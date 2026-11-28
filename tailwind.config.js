@@ -26,6 +26,7 @@ export default {
         'marquee': 'marquee 25s linear infinite',
         'marquee-reverse': 'marquee-reverse 25s linear infinite',
         'marquee-fast': 'marquee 14s linear infinite',
+        'kenburns': 'kenburns 6s ease-in-out infinite alternate',
       },
       keyframes: {
         marquee: {
@@ -35,6 +36,10 @@ export default {
         'marquee-reverse': {
           '0%': { transform: 'translateX(-50%)' },
           '100%': { transform: 'translateX(0%)' },
+        },
+        kenburns: {
+          '0%': { transform: 'scale(1) translate(0, 0)' },
+          '100%': { transform: 'scale(1.12) translate(-2%, -2%)' },
         },
       },
     },

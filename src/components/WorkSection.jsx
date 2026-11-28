@@ -49,14 +49,25 @@ export default function WorkSection() {
             >
               {/* Static Thumbnail (mobile only — no hover on touch devices) */}
               <div
-                className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden mb-6 md:hidden"
+                className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden mb-6 md:hidden flex items-center justify-center"
                 style={{ backgroundColor: project.color || '#1A1C23' }}
               >
-                <img
-                  src={project.src}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                />
+                {project.previewVideo ? (
+                  <video
+                    src={project.previewVideo}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={project.src}
+                    alt={project.title}
+                    className={`w-full h-full ${project.previewAnimate ? 'object-cover animate-kenburns' : 'object-contain'}`}
+                  />
+                )}
               </div>
 
               {/* Left Title & Tags */}

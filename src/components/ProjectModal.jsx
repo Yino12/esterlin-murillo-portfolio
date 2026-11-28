@@ -56,14 +56,25 @@ export default function ProjectModal({ modal, projects }) {
           {projects.map((project, i) => (
             <div
               key={`modal_${i}`}
-              className="h-full w-full flex items-center justify-center p-2"
+              className="h-full w-full flex items-center justify-center p-2 overflow-hidden rounded-xl"
               style={{ backgroundColor: project.color || '#1A1C23' }}
             >
-              <img
-                src={project.src}
-                alt={project.title}
-                className="h-full w-full object-cover rounded-xl"
-              />
+              {project.previewVideo ? (
+                <video
+                  src={project.previewVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-full w-full object-cover rounded-xl"
+                />
+              ) : (
+                <img
+                  src={project.src}
+                  alt={project.title}
+                  className={`h-full w-full rounded-xl ${project.previewAnimate ? 'object-cover animate-kenburns' : 'object-contain'}`}
+                />
+              )}
             </div>
           ))}
         </div>
