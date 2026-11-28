@@ -7,27 +7,40 @@ import Footer from '../components/Footer';
 import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
 import artiqLogoDark from '../assets/artiq-logo-dark.png';
 import artiqEmprendeGrid from '../assets/artiq-emprende-grid.jpg';
-import artiqTemporadaGrid from '../assets/artiq-temporada-grid.jpg';
 import artiqEmprendeGranizadora from '../assets/artiq-emprende-granizadora.jpg';
 import artiqEmprendeHielera from '../assets/artiq-emprende-hielera.jpg';
+import artiqTemporada1 from '../assets/artiq-temporada-1.jpg';
+import artiqTemporada2 from '../assets/artiq-temporada-2.jpg';
 import artiqAniversarioBanner from '../assets/artiq-aniversario-banner.jpg';
 import artiqAniversarioStorie from '../assets/artiq-aniversario-storie.jpg';
+import artiqAniversario3 from '../assets/artiq-aniversario-3.jpg';
 import artiqBlackDays1 from '../assets/artiq-black-days-1.jpg';
 import artiqBlackDays2 from '../assets/artiq-black-days-2.jpg';
+import artiqBlackDays3 from '../assets/artiq-black-days-3.jpg';
 import artiqFeriaFlores1 from '../assets/artiq-feria-flores-1.jpg';
 import artiqFeriaFlores2 from '../assets/artiq-feria-flores-2.jpg';
 import artiqMundial1 from '../assets/artiq-mundial-1.jpg';
 import artiqMundial2 from '../assets/artiq-mundial-2.jpg';
+import artiqMundial3 from '../assets/artiq-mundial-3.jpg';
 import artiqGeneral1 from '../assets/artiq-general-1.jpg';
 import artiqGeneral2 from '../assets/artiq-general-2.jpg';
 
 const seasonCampaigns = [
+  {
+    title: 'Temporada de Ofertas',
+    caption: 'Campaña "Temporada de Ofertas" — piezas individuales por producto',
+    images: [
+      { src: artiqTemporada1, alt: 'Temporada de Ofertas — granizadora 1 tanque' },
+      { src: artiqTemporada2, alt: 'Temporada de Ofertas — máquina de hielo 900 kg' },
+    ],
+  },
   {
     title: 'Aniversario ARTIQ',
     caption: 'Campaña "Aniversario ARTIQ" — precios especiales y acceso anticipado',
     images: [
       { src: artiqAniversarioBanner, alt: 'Aniversario ARTIQ — banner principal' },
       { src: artiqAniversarioStorie, alt: 'Aniversario ARTIQ — historia' },
+      { src: artiqAniversario3, alt: 'Aniversario ARTIQ — granizadora acceso anticipado' },
     ],
   },
   {
@@ -36,6 +49,7 @@ const seasonCampaigns = [
     images: [
       { src: artiqBlackDays1, alt: 'Black Days — descuento dispensador 2 tanques' },
       { src: artiqBlackDays2, alt: 'Black Days — historia granizadora y hielera' },
+      { src: artiqBlackDays3, alt: 'Black Days — granizadora 1 tanque' },
     ],
   },
   {
@@ -52,6 +66,7 @@ const seasonCampaigns = [
     images: [
       { src: artiqMundial1, alt: 'Mundial — granizadora 1 tanque' },
       { src: artiqMundial2, alt: 'Mundial — categoría hieleras' },
+      { src: artiqMundial3, alt: 'Mundial — granizadora 2 tanques' },
     ],
   },
   {
@@ -230,21 +245,12 @@ export default function ArtiqProject() {
             </div>
           </div>
 
-          <div className="space-y-6">
-            <div className="rounded-2xl overflow-hidden border border-darkBorder">
-              <img src={artiqTemporadaGrid} alt="Piezas de campaña Temporada de Ofertas ARTIQ" className="w-full h-auto object-cover" />
-            </div>
-            <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
-              Campaña "Temporada de Ofertas" — sistema de piezas en color complementario
-            </p>
-          </div>
-
           {seasonCampaigns.map((campaign) => (
             <div key={campaign.title} className="space-y-6">
               <h4 className="text-xl font-display uppercase tracking-tight text-mint/80">
                 {campaign.title}
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+              <div className={`grid grid-cols-1 sm:grid-cols-2 ${campaign.images.length >= 3 ? 'lg:grid-cols-3' : ''} gap-4 items-start`}>
                 {campaign.images.map((img) => (
                   <div key={img.src} className="rounded-2xl overflow-hidden border border-darkBorder">
                     <img src={img.src} alt={img.alt} className="w-full h-auto block" />
