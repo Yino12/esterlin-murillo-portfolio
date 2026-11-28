@@ -16,7 +16,7 @@ export default function WorkSection() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-darkBorder pb-8 gap-4">
           <div>
             <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
-              Proyectos Seleccionados (10)
+              Proyectos Seleccionados (05)
             </span>
             <h2 className="text-4xl sm:text-6xl font-display uppercase tracking-tight">
               Trabajos Destacados

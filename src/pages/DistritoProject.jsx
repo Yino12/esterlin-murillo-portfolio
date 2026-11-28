@@ -10,6 +10,59 @@ import distritoCarimali3 from '../assets/distrito-carimali-3.jpg';
 import distritoCarimali4 from '../assets/distrito-carimali-4.jpg';
 import distritoBravetto1 from '../assets/distrito-bravetto-1.jpg';
 import distritoBravetto2 from '../assets/distrito-bravetto-2.jpg';
+import distritoEstetico1 from '../assets/distrito-estetico-1.jpg';
+import distritoEstetico2 from '../assets/distrito-estetico-2.jpg';
+import distritoItaliano1 from '../assets/distrito-italiano-1.jpg';
+import distritoItaliano2 from '../assets/distrito-italiano-2.jpg';
+import distritoKits1 from '../assets/distrito-kits-1.jpg';
+import distritoKits2 from '../assets/distrito-kits-2.jpg';
+import distritoComboBarista1 from '../assets/distrito-combo-barista-1.jpg';
+import distritoComboBarista2 from '../assets/distrito-combo-barista-2.jpg';
+import distritoBlackDays1 from '../assets/distrito-black-days-1.jpg';
+import distritoBlackDays2 from '../assets/distrito-black-days-2.jpg';
+
+const moreCampaigns = [
+  {
+    title: 'Carimali Negocio Estético',
+    caption: 'La Carimali Nimble — enfocada a negocios de estética y belleza',
+    images: [
+      { src: distritoEstetico1, alt: 'Carimali negocio estético — pieza cuadrada' },
+      { src: distritoEstetico2, alt: 'Carimali negocio estético — pieza vertical' },
+    ],
+  },
+  {
+    title: 'Carimali Negocio Italiano',
+    caption: 'La Carimali Nimble — enfocada a negocios de comida italiana',
+    images: [
+      { src: distritoItaliano1, alt: 'Carimali negocio italiano — pieza cuadrada' },
+      { src: distritoItaliano2, alt: 'Carimali negocio italiano — pieza vertical' },
+    ],
+  },
+  {
+    title: 'Combo Estación Barista',
+    caption: 'Combo máquina Carimali + molino Firenzze 75 + filtro de agua',
+    images: [
+      { src: distritoComboBarista1, alt: 'Combo Estación Barista Carimali — pieza 1' },
+      { src: distritoComboBarista2, alt: 'Combo Estación Barista Carimali — pieza 2' },
+    ],
+  },
+  {
+    title: 'Kits de Café — Distrito Cafetero',
+    caption: 'Kits de café para regalos corporativos',
+    images: [
+      { src: distritoKits1, alt: 'Kits de café Distrito Cafetero — pieza 1' },
+      { src: distritoKits2, alt: 'Kits de café Distrito Cafetero — pieza 2' },
+    ],
+  },
+  {
+    title: 'Black Days — Barista Máster Bravetto',
+    caption: 'Campaña Black Days — Barista Máster Bravetto',
+    images: [
+      { src: distritoBlackDays1, alt: 'Black Days Barista Máster Bravetto — pieza 1' },
+      { src: distritoBlackDays2, alt: 'Black Days Barista Máster Bravetto — pieza 2' },
+    ],
+  },
+];
 
 export default function DistritoProject() {
   return (
@@ -33,7 +86,7 @@ export default function DistritoProject() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 border-b border-darkBorder pb-8">
             <div>
               <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
-                Proyecto 10 · Diseño Gráfico &amp; Pauta Digital
+                Proyecto 05 · Diseño Gráfico &amp; Pauta Digital
               </span>
               <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display uppercase tracking-tight leading-[0.9]">
                 DISTRITO
@@ -140,6 +193,25 @@ export default function DistritoProject() {
               Batidora de pie — capacidad de masa y uso en repostería casera
             </p>
           </div>
+
+          {moreCampaigns.map((campaign) => (
+            <div key={campaign.title} className="space-y-6">
+              <div className="flex items-center gap-3">
+                <Coffee className="w-5 h-5 text-brand" />
+                <h3 className="text-3xl font-display uppercase tracking-tight">{campaign.title}</h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                {campaign.images.map((img) => (
+                  <div key={img.src} className="rounded-2xl overflow-hidden border border-darkBorder">
+                    <img src={img.src} alt={img.alt} className="w-full h-auto block" />
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
+                {campaign.caption}
+              </p>
+            </div>
+          ))}
 
         </div>
       </section>

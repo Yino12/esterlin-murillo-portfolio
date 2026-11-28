@@ -8,6 +8,61 @@ import artiqKeyVisual from '../assets/artiq-key-visual.jpg';
 import artiqLogoDark from '../assets/artiq-logo-dark.png';
 import artiqEmprendeGrid from '../assets/artiq-emprende-grid.jpg';
 import artiqTemporadaGrid from '../assets/artiq-temporada-grid.jpg';
+import artiqEmprendeGranizadora from '../assets/artiq-emprende-granizadora.jpg';
+import artiqEmprendeHielera from '../assets/artiq-emprende-hielera.jpg';
+import artiqAniversarioBanner from '../assets/artiq-aniversario-banner.jpg';
+import artiqAniversarioStorie from '../assets/artiq-aniversario-storie.jpg';
+import artiqBlackDays1 from '../assets/artiq-black-days-1.jpg';
+import artiqBlackDays2 from '../assets/artiq-black-days-2.jpg';
+import artiqFeriaFlores1 from '../assets/artiq-feria-flores-1.jpg';
+import artiqFeriaFlores2 from '../assets/artiq-feria-flores-2.jpg';
+import artiqMundial1 from '../assets/artiq-mundial-1.jpg';
+import artiqMundial2 from '../assets/artiq-mundial-2.jpg';
+import artiqGeneral1 from '../assets/artiq-general-1.jpg';
+import artiqGeneral2 from '../assets/artiq-general-2.jpg';
+
+const seasonCampaigns = [
+  {
+    title: 'Aniversario ARTIQ',
+    caption: 'Campaña "Aniversario ARTIQ" — precios especiales y acceso anticipado',
+    images: [
+      { src: artiqAniversarioBanner, alt: 'Aniversario ARTIQ — banner principal' },
+      { src: artiqAniversarioStorie, alt: 'Aniversario ARTIQ — historia' },
+    ],
+  },
+  {
+    title: 'Black Days',
+    caption: 'Campaña "Black Days" — descuentos y bonos por compra',
+    images: [
+      { src: artiqBlackDays1, alt: 'Black Days — descuento dispensador 2 tanques' },
+      { src: artiqBlackDays2, alt: 'Black Days — historia granizadora y hielera' },
+    ],
+  },
+  {
+    title: 'Feria de las Flores',
+    caption: 'Campaña "Feria de las Flores" — edición especial Medellín',
+    images: [
+      { src: artiqFeriaFlores1, alt: 'Feria de las Flores — dispensadores de bebidas' },
+      { src: artiqFeriaFlores2, alt: 'Feria de las Flores — pieza alterna' },
+    ],
+  },
+  {
+    title: 'Mundial',
+    caption: 'Campaña "Mundial" — equipos mundialistas',
+    images: [
+      { src: artiqMundial1, alt: 'Mundial — granizadora 1 tanque' },
+      { src: artiqMundial2, alt: 'Mundial — categoría hieleras' },
+    ],
+  },
+  {
+    title: 'General',
+    caption: 'Piezas de catálogo general — categorías por línea de producto',
+    images: [
+      { src: artiqGeneral1, alt: 'General — categoría dispensadores' },
+      { src: artiqGeneral2, alt: 'General — categoría hieleras' },
+    ],
+  },
+];
 
 const mainColors = [
   { hex: '#BFE6FF', label: 'Azul claro' },
@@ -44,14 +99,14 @@ export default function ArtiqProject() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 border-b border-darkBorder pb-8">
             <div>
               <span className="text-xs font-bold text-brand uppercase tracking-widest block mb-2">
-                Proyecto 06 · Branding &amp; Key Visuals
+                Proyecto 01 · Branding &amp; Key Visuals
               </span>
               <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display uppercase tracking-tight leading-[0.9]">
                 ARTIQ
               </h1>
             </div>
             <p className="text-mint/50 text-sm max-w-sm font-normal">
-              Manual de marca y piezas de campaña para ARTIQ, marca especializada en equipos de refrigeración para negocios: granizadoras, máquinas de hielo y dispensadores de bebidas.
+              Manual de marca y key visuals de campaña para ARTIQ, marca especializada en equipos de refrigeración para negocios: granizadoras, máquinas de hielo y dispensadores de bebidas — organizados por temporada.
             </p>
           </div>
 
@@ -165,6 +220,14 @@ export default function ArtiqProject() {
             <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
               Campaña "Emprende con ARTIQ" — banners y piezas cuadradas
             </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start pt-2">
+              <div className="rounded-2xl overflow-hidden border border-darkBorder">
+                <img src={artiqEmprendeGranizadora} alt="Emprende con ARTIQ — granizadora" className="w-full h-auto block" />
+              </div>
+              <div className="rounded-2xl overflow-hidden border border-darkBorder">
+                <img src={artiqEmprendeHielera} alt="Emprende con ARTIQ — máquina de hielo 900 kg" className="w-full h-auto block" />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-6">
@@ -175,6 +238,24 @@ export default function ArtiqProject() {
               Campaña "Temporada de Ofertas" — sistema de piezas en color complementario
             </p>
           </div>
+
+          {seasonCampaigns.map((campaign) => (
+            <div key={campaign.title} className="space-y-6">
+              <h4 className="text-xl font-display uppercase tracking-tight text-mint/80">
+                {campaign.title}
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                {campaign.images.map((img) => (
+                  <div key={img.src} className="rounded-2xl overflow-hidden border border-darkBorder">
+                    <img src={img.src} alt={img.alt} className="w-full h-auto block" />
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs font-mono text-mint/40 uppercase tracking-wider">
+                {campaign.caption}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
